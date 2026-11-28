@@ -1,0 +1,1 @@
+export function normalizeProduct(p){return {id:p.producto_id,sku:p.sku,nombre:p.nombre,descripcion:p.descripcion||'',precio:Number(p.precio),categoria:p.categoria?.slug||'',imagen:p.imagen_url||'/assets/product-placeholder.svg'};}

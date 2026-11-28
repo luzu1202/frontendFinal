@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brasa Urbana, comida rápida preparada al momento con sabor casero en Quito.">
+  <title>Brasa Urbana | Comida rápida con actitud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="controllers/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="site-header shadow-sm">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Brasa Urbana, volver al inicio">
+        <span class="brand-mark" aria-hidden="true">BU</span>
+        <span>Brasa <strong>Urbana</strong></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="sr-only" data-menu-label>Abrir menú de navegación</span>
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu-principal" class="main-nav" aria-label="Navegación principal">
+        <a href="#menu">Menú</a>
+        <a href="#promociones">Promociones</a>
+        <a href="#historia">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+        <a class="nav-order" href="#pedido">Mi pedido <span id="nav-count">0</span></a>
+      <a id="nav-login" href="/login.html">Iniciar sesi&oacute;n</a><a id="nav-history" href="/mis-pedidos.html" hidden>Mis pedidos</a><a id="nav-admin" href="/admin.html" hidden>Administraci&oacute;n</a><button id="nav-logout" type="button" hidden>Cerrar sesi&oacute;n</button></nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero section-pad">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> Hecho al momento en Quito</p>
+          <h1>El antojo tiene <em>nombre propio.</em></h1>
+          <p class="hero-text">Hamburguesas jugosas, papas crujientes y combos que llegan con toda la actitud. Sabor honesto, porciones generosas y cero aburrimiento.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#menu">Explorar el menú <span aria-hidden="true">&#8594;</span></a>
+            <a class="text-link" href="#promociones">Ver promociones <span aria-hidden="true">&#8599;</span></a>
+          </div>
+          <div class="hero-notes" role="list" aria-label="Características del restaurante">
+            <span role="listitem"><strong>15 min</strong> preparación promedio</span>
+            <span role="listitem"><strong>4.9/5</strong> favoritos del barrio</span>
+          </div>
+        </div>
+        <div class="hero-visual reveal reveal-delay">
+          <div class="hero-image-wrap">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1000&q=85" alt="Hamburguesa con queso, lechuga y tomate sobre una mesa de restaurante" width="1000" height="1000">
+            <div class="floating-tag"><span>★</span><strong>100%</strong><small>antojo real</small></div>
+          </div>
+          <div class="hero-sticker" aria-hidden="true">SABOR<br><strong>LOCAL</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="historia" class="story section-pad">
+      <div class="container story-grid">
+        <div class="section-intro reveal">
+          <p class="eyebrow"><span></span> Nuestra historia</p>
+          <h2>Rápido no significa <em>hecho a la carrera.</em></h2>
+        </div>
+        <div class="story-copy reveal">
+          <p>Brasa Urbana nació de una idea simple: preparar comida rápida con ingredientes frescos, recetas con personalidad y ese sabor que te hace volver al día siguiente.</p>
+          <a class="text-link" href="#contacto">Conoce nuestro local <span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-section section-pad">
+      <div class="container">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span></span> Lo que se te antoja</p>
+            <h2>Menú para <em>comerse el mundo.</em></h2>
+          </div>
+          <p class="section-description">Elige una categoría y arma tu momento favorito.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filtrar productos por categoría">
+          <button class="filter-button active" type="button" data-filter="todos">Todo</button>
+          <button class="filter-button" type="button" data-filter="hamburguesas">Hamburguesas</button>
+          <button class="filter-button" type="button" data-filter="acompanamientos">Acompañamientos</button>
+          <button class="filter-button" type="button" data-filter="combos">Combos</button>
+          <button class="filter-button" type="button" data-filter="bebidas">Bebidas</button>
+          <button class="filter-button" type="button" data-filter="postres">Postres</button>
+        </div>
+        <p id="menu-status" class="sr-only" role="status" aria-live="polite"></p>
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <section id="promociones" class="promos-section section-pad">
+      <div class="container">
+        <div class="section-heading light reveal"><div><p class="eyebrow"><span></span> Para compartir</p><h2>Combos que llegan<br><em>con actitud.</em></h2></div><p class="section-description">Más sabor, más amigos, más razones para pedir.</p></div>
+        <div class="promo-grid">
+          <article class="promo-card promo-main reveal"><div><p class="promo-number">01</p><h3>Plan de panas</h3><p>2 La Urbana + 2 Papas Bravas + Alitas 8 piezas.</p><button type="button" class="button button-light go-to-combos" data-sku="CMB-002" disabled>Agregar combo al carrito</button></div><span class="promo-price">$24.90</span></article>
+          <article class="promo-card promo-secondary reveal reveal-delay"><div><p class="promo-number">02</p><h3>Combo Cl&aacute;sico</h3><p>La Urbana + Papas Bravas + Gaseosa.</p><button type="button" class="button button-light go-to-combos" data-sku="CMB-001" disabled>Agregar combo al carrito</button></div><span class="promo-price">$10.90</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedido" class="order-section section-pad">
+      <div class="container order-grid">
+        <div class="order-copy reveal"><p class="eyebrow"><span></span> Tu selección</p><h2>Arma tu pedido<br><em>sin complicaciones.</em></h2><p>Agrega tus favoritos y revisa el resumen. Esta demostración no realiza pagos reales.</p><a href="#menu" class="text-link">Seguir explorando <span aria-hidden="true">&#8594;</span></a></div>
+        <aside class="order-panel reveal reveal-delay" aria-labelledby="order-summary-title"><div class="order-panel-head"><h3 id="order-summary-title">Resumen del pedido</h3><span id="order-count">0 productos</span></div><div id="order-items" class="order-items"><p class="empty-order">Todavía no has elegido nada.<br><a href="#menu">Explora el menú para comenzar.</a></p></div><div class="order-total"><span>Subtotal</span><strong id="order-subtotal">$0.00</strong></div><div class="order-total"><span>Total estimado</span><strong id="order-total">$0.00</strong></div><p class="order-message">Última actualización: <time id="cart-last-update">Sin modificaciones</time></p><button id="confirm-order" class="button button-primary full-button" type="button" disabled>Confirmar pedido</button><p id="order-message" class="order-message" role="status" aria-live="polite" aria-atomic="true"></p></aside>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact-section section-pad">
+      <div class="container contact-grid">
+        <div class="contact-info reveal"><p class="eyebrow"><span></span> Ven a visitarnos</p><h2>Nos vemos<br><em>en la mesa.</em></h2><div class="contact-details"><div><span class="detail-icon" aria-hidden="true">&#9673;</span><p><strong>Encuéntranos</strong>Av. 6 de Diciembre y Whymper<br>Quito, Ecuador</p></div><div><span class="detail-icon" aria-hidden="true">&#9716;</span><p><strong>Horarios</strong>Lunes a domingo<br>12:00 - 22:30</p></div><div><span class="detail-icon" aria-hidden="true">&#9742;</span><p><strong>Contáctanos</strong><a href="tel:+593998765432">+593 99 876 5432</a><br><a href="mailto:hola@brasaurbana.ec">hola@brasaurbana.ec</a></p></div></div><form id="contact-form" class="contact-form" novalidate><h3>Solicita tu pedido</h3><div class="form-field"><label for="nombre">Nombre completo</label><input type="text" id="nombre" name="nombre" autocomplete="name" aria-describedby="error-nombre" required><span class="error-msg" id="error-nombre" aria-live="assertive"></span></div><div class="form-field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="error-email" required><span class="error-msg" id="error-email" aria-live="assertive"></span></div><div class="form-field"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono" autocomplete="tel" aria-describedby="error-telefono" required><span class="error-msg" id="error-telefono" aria-live="assertive"></span></div><div class="form-field"><label for="direccion">Dirección de entrega</label><input type="text" id="direccion" name="direccion" autocomplete="street-address" aria-describedby="error-direccion" required><span class="error-msg" id="error-direccion" aria-live="assertive"></span></div><button class="button button-primary full-button" type="submit">Enviar solicitud</button><p id="contact-message" class="contact-message" role="status" aria-live="polite"></p></form></div>
+        <div class="gallery reveal reveal-delay"><img class="gallery-large" src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=900&q=85" alt="Tacos dorados con vegetales frescos y salsa" width="900" height="900"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=600&q=85" alt="Pizza individual recién horneada con queso fundido" width="600" height="600"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=85" alt="Dona glaseada de chocolate sobre una mesa de madera" width="600" height="600"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">BU</span><span>Brasa <strong>Urbana</strong></span></a><p>Hecho con hambre y buena onda.</p><div class="social-links"><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Facebook</a></div><p class="copyright">© 2026 Brasa Urbana</p></div></footer>
+  <div id="cookie-banner" class="cookie-banner is-hidden" role="region" aria-label="Consentimiento de cookies">
+    <p>Utilizamos cookies para registrar la fecha de actualización de tu pedido y mejorar tu experiencia.</p>
+    <div class="cookie-banner-actions">
+      <button id="accept-cookies" class="button button-primary" type="button">Aceptar</button>
+      <button id="decline-cookies" class="button cookie-decline" type="button">Rechazar</button>
+    </div>
+  </div>
+</body>
+</html>

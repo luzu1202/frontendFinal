@@ -1,0 +1,3 @@
+export const token=()=>sessionStorage.getItem('brasa_token');
+export async function api(path,options={}){const r=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json',...(token()?{Authorization:'Bearer '+token()}:{}),...options.headers}});if(r.status===204)return null;const data=await r.json();if(!r.ok){if(r.status===401)sessionStorage.removeItem('brasa_token');throw new Error(data.error||'Error de servidor');}return data;}
+export function saveToken(t){sessionStorage.setItem('brasa_token',t);}
