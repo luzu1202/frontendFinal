@@ -1,0 +1,27 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luzu1202/frontendFinal.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/luzu1202/frontendFinal/issues"
+  },
+  "homepage": "https://github.com/luzu1202/frontendFinal#readme",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "parse5": "^8.1.1",
+    "postcss": "^8.5.34"
+  },
+  "private": true
+}

@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {parse} from 'parse5';
+import postcss from 'postcss';
+const pages=['index.html','login.html','checkout.html','admin.html','mis-pedidos.html'];
+const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
+test('Vanilla JS MVC structure',()=>{for(const d of ['models','views','controllers','assets'])assert.ok(fs.statSync(d).isDirectory());for(const f of pages)assert.ok(fs.existsSync(f));});
+test('JavaScript syntax and Node version',()=>{assert.ok(Number(process.versions.node.split('.')[0])>=22);for(const f of ['models','views','controllers','utils'].flatMap(walk).filter(f=>f.endsWith('.js'))){const r=spawnSync(process.execPath,['--check',f],{encoding:'utf8'});assert.equal(r.status,0,r.stderr);}});
+test('HTML parsing, semantic landmarks and local resources',()=>{for(const f of pages){const source=fs.readFileSync(f,'utf8');const errors=[];const doc=parse(source,{onParseError:e=>errors.push(e.code)});assert.deepEqual(errors,[],f);const tags=new Set();const visit=n=>{if(n.tagName)tags.add(n.tagName);for(const a of n.attrs||[]){if(!['href','src'].includes(a.name)||/^(https?:|mailto:|tel:|#|data:)/i.test(a.value))continue;const target=a.value.split(/[?#]/)[0].replace(/^\//,'')||'index.html';assert.ok(fs.existsSync(target),f+': '+target);}for(const c of n.childNodes||[])visit(c);};visit(doc);for(const tag of ['html','head','title','body','main','nav','header','footer'])assert.ok(tags.has(tag),f+': '+tag);}});
+test('CSS parsing',()=>{for(const f of walk('assets').filter(f=>f.endsWith('.css')))postcss.parse(fs.readFileSync(f,'utf8'),{from:f});});
+test('No production secrets or server files',()=>{for(const f of ['.env','backend','bdd','prisma'])assert.ok(!fs.existsSync(f),f);});
