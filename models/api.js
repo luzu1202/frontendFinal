@@ -1,3 +1,4 @@
+import {API_BASE} from './config.js';
 export const token=()=>sessionStorage.getItem('brasa_token');
-export async function api(path,options={}){const r=await fetch('/api'+path,{...options,headers:{'Content-Type':'application/json',...(token()?{Authorization:'Bearer '+token()}:{}),...options.headers}});if(r.status===204)return null;const data=await r.json();if(!r.ok){if(r.status===401)sessionStorage.removeItem('brasa_token');throw new Error(data.error||'Error de servidor');}return data;}
+export async function api(path,options={}){if(!API_BASE)throw new Error("El backend de Render aun no esta configurado");const r=await fetch(API_BASE+path,{...options,headers:{'Content-Type':'application/json',...(token()?{Authorization:'Bearer '+token()}:{}),...options.headers}});if(r.status===204)return null;const data=await r.json();if(!r.ok){if(r.status===401)sessionStorage.removeItem('brasa_token');throw new Error(data.error||'Error de servidor');}return data;}
 export function saveToken(t){sessionStorage.setItem('brasa_token',t);}

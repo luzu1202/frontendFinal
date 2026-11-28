@@ -68,7 +68,7 @@ function createProductCard(product) {
 	const imageContainer = document.createElement("div");
 	imageContainer.className = "product-image";
 	const image = document.createElement("img");
-	image.src = product.imagen; image.addEventListener("error", () => { image.src = "/assets/product-placeholder.svg"; }, {once:true});
+	image.src = product.imagen; image.addEventListener("error", () => { image.src = "assets/product-placeholder.svg"; }, {once:true});
 	image.alt = product.nombre;
 	image.loading = "lazy";
 	image.width = 640;
@@ -260,7 +260,7 @@ orderItems.addEventListener("click", (event) => {
 	changeQuantity(button.dataset.id, button.dataset.action === "increase" ? 1 : -1);
 });
 
-confirmOrder.addEventListener("click", () => { location.href = "/checkout.html"; });
+confirmOrder.addEventListener("click", () => { location.href = "checkout.html"; });
 
 function setMenuOpen(isOpen) {
 	if (!menuToggle || !menuToggleLabel || !mainNav) return;
