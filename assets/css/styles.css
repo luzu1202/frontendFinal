@@ -1,6 +1,6 @@
 :root {
   --ink: #252321;
-  --muted: #736d66;
+  --muted: #625c55;
   --paper: #f7f4ef;
   --cream: #eee9e0;
   --orange: #a8381f;
@@ -116,7 +116,7 @@ h2 { margin-bottom: 0; font-size: clamp(2.6rem, 5vw, 4.8rem) !important; }
 .light .eyebrow, .light .eyebrow span { color: var(--white); }
 .light .eyebrow span { background: var(--white); }
 .promos-section h2 em { color: var(--yellow); }
-.promos-section .section-description { color: rgba(255,255,255,.7); }
+.promos-section .section-description { color: #e5ebe7; }
 .promo-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
 .promo-card { position: relative; min-height: 260px; display: flex; justify-content: space-between; overflow: hidden; padding: 30px; background: var(--orange); }
 .promo-secondary { background: var(--yellow); color: var(--ink); }
