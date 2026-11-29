@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+globalThis.location={hostname:'localhost'};
+const store=new Map();
+Object.defineProperty(globalThis,'sessionStorage',{value:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},configurable:true});
+const {api,saveToken,token}=await import('../models/api.js');
+test('Local API and bearer JWT',async()=>{saveToken('test-only');globalThis.fetch=async(url,opts)=>{assert.equal(url,'/api/productos');assert.equal(opts.headers.Authorization,'Bearer test-only');return Response.json([]);};assert.deepEqual(await api('/productos'),[]);});
+test('401 clears token even with non-JSON response',async()=>{saveToken('test-only');globalThis.fetch=async()=>new Response('bad',{status:401});await assert.rejects(api('/auth/me'),/HTTP 401/);assert.equal(token(),undefined);});
+test('Network failure',async()=>{globalThis.fetch=async()=>{throw Error('offline');};await assert.rejects(api('/productos'),/No se pudo conectar/);});
+test('204 response',async()=>{globalThis.fetch=async()=>new Response(null,{status:204});assert.equal(await api('/auth/logout'),null);});
+test('API error message',async()=>{globalThis.fetch=async()=>Response.json({error:'No autorizado'},{status:403});await assert.rejects(api('/pedidos'),/No autorizado/);});

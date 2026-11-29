@@ -46,11 +46,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Prepare static site
+        env:
+          API_BASE_URL: ${{ vars.API_BASE_URL }}
         run: |
           mkdir dist
           cp *.html dist/
           cp -r assets controllers models views utils data dist/
+          node --input-type=module -e 'import fs from "node:fs"; const u=new URL(process.env.API_BASE_URL); if(u.protocol!=="https:"||u.username||u.password||u.pathname!=="/api"||u.search||u.hash)throw Error("Invalid API_BASE_URL"); fs.writeFileSync("dist/models/config.js","export const API_BASE = "+JSON.stringify(u.href)+";\n");'
           touch dist/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
