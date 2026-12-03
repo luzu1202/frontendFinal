@@ -1,7 +1,7 @@
 import {api} from '../models/api.js';
 import {openCapacity} from './capacidad.js';
 import {openInventoryReports} from './inventario-reportes.js';
-import {openLotControls,openAdjustments,openFinished,openKardex} from './inventario-controles.js';
+import {openPresentations,openLotControls,openAdjustments,openFinished,openKardex} from './inventario-controles.js';
 import {table} from '../views/process-table.js';
 const base='/admin/inventario';
 const e=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n;};
@@ -18,6 +18,7 @@ export async function openInventory(container,mode,dias=7){
  const data=await api(base+'/resumen?dias='+dias),editor=e('div'),records=e('div');
  if(mode==='kardex_movimiento')return openKardex(container,data);
  const refresh=()=>openInventory(container,mode,dias);
+ if(mode==='insumo_presentacion')return openPresentations(container,data,refresh);
  container.replaceChildren(e('h3',({stock_insumo:'Existencias internas',lote_insumo:'Lotes y caducidad',merma:'Registro de mermas',receta:'Recetas y consumo',receta_detalle:'Recetas e ingredientes'})[mode]),editor,records);
  if(mode!=='lote_insumo')container.insertBefore(button('Reportes de inventario',()=>openInventoryReports(editor,data)),editor);
  const ing=()=>select(data.insumos,'insumo_id',name);
