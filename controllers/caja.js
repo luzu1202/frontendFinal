@@ -1,0 +1,7 @@
+import {api,token} from '../models/api.js';
+import {openSales} from './ventas.js';
+const $=s=>document.querySelector(s),status=$('#status'),panel=$('#cashier-panel'),records=$('#records');
+async function summary(){const o=await api('/admin/ventas/opciones'),active=o.turnos;$('#shift-summary').textContent=active.length?'Turno abierto: '+active.map(t=>t.caja.nombre+' #'+t.turno_caja_id).join(', '):'Sin turno de caja abierto. Abre un turno para registrar cobros en efectivo.';}
+async function open(mode){for(const b of document.querySelectorAll('[data-mode]')){b.disabled=true;b.setAttribute('aria-pressed',String(b.dataset.mode===mode));}try{status.textContent='';await summary();await openSales(records,mode,summary);}catch(e){status.textContent=e.message;}finally{for(const b of document.querySelectorAll('[data-mode]'))b.disabled=false;}}
+$('#logout').onclick=async()=>{try{await api('/auth/logout',{method:'POST'})}finally{sessionStorage.removeItem('brasa_token');location.href='login.html'}};
+try{if(!token())throw Error('Inicia sesion');const u=await api('/auth/me');if(u.rol!=='EMPLEADO_VENTAS')throw Error('Acceso reservado al empleado de caja');$('#cashier-name').textContent=u.nombres+' '+u.apellidos;panel.hidden=false;for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>open(b.dataset.mode);await open('pedido');}catch(e){status.textContent=e.message;panel.hidden=true;if(!token())location.replace('login.html');}

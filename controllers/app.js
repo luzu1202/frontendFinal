@@ -2,12 +2,11 @@ import {api,token} from '../models/api.js';
 import {normalizeProduct} from '../views/product.js';
 import { Cart } from "../models/cart.js";
 import { getLastCategory, getLastUpdateTimestamp, saveLastCategory } from "../utils/storage.js";
-import { initValidation } from "../utils/validation.js";
 
 const productGrid = document.querySelector("#product-grid");
 const menuStatus = document.querySelector("#menu-status");
 const filterButtons = [...document.querySelectorAll(".filter-button")];
-const goToComboLinks = document.querySelectorAll(".go-to-combos");
+const comboSection=document.querySelector("#promociones"),comboGrid=comboSection.querySelector(".promo-grid");
 const orderItems = document.querySelector("#order-items");
 const orderSubtotal = document.querySelector("#order-subtotal");
 const orderTotal = document.querySelector("#order-total");
@@ -113,6 +112,7 @@ function createProductCard(product) {
 }
 
 function filterProducts(category) {
+ comboSection.hidden=category!=="combos";productGrid.hidden=category==="combos";
 	productGrid.querySelectorAll(".product-card").forEach((card) => {
 		card.classList.toggle("is-hidden", category !== "todos" && card.dataset.category !== category);
 	});
@@ -150,7 +150,7 @@ async function loadProducts() {
 		
 		if (!Array.isArray(products)) throw new Error("El catálogo no es una lista");
 
-		catalogProducts=products; for(const button of goToComboLinks){const p=products.find(x=>x.sku===button.dataset.sku);button.disabled=!p;const card=button.closest(".promo-card");if(p){card.querySelector("h3").textContent=p.nombre;card.querySelector("h3 + p").textContent=p.descripcion;card.querySelector(".promo-price").textContent=formatPrice(p.precio);}else{button.textContent="No disponible";}} productGrid.replaceChildren(...products.map(createProductCard));
+		catalogProducts=products;renderCombos(products.filter(p=>p.categoria==='combos')); productGrid.replaceChildren(...products.map(createProductCard));
 		selectCategory(getLastCategory());
 		menuStatus.textContent = "";
 	} catch {
@@ -232,12 +232,8 @@ filterButtons.forEach((button) => {
 	button.addEventListener("click", () => selectCategory(button.dataset.filter, true));
 });
 
-goToComboLinks.forEach((link) => {
-	link.addEventListener("click", () => {
-		const product=catalogProducts.find(p=>p.sku===link.dataset.sku);if(!product)return;addToCart(product);link.textContent="Agregado al carrito";link.disabled=true;setTimeout(()=>{link.textContent="Agregar combo al carrito";link.disabled=false;},800);
-	});
-});
-
+function renderCombos(products){comboGrid.replaceChildren();const sorted=[...products].sort((a,b)=>Number(b.sku==='CMB-002')-Number(a.sku==='CMB-002'));for(const [i,p] of sorted.entries()){const card=document.createElement('article');card.className='promo-card '+(i%2?'promo-secondary':'promo-main');const content=document.createElement('div'),number=document.createElement('p'),name=document.createElement('h3'),desc=document.createElement('p'),button=document.createElement('button'),price=document.createElement('span');number.className='promo-number';number.textContent=String(i+1).padStart(2,'0');name.textContent=p.nombre;desc.textContent=p.descripcion;button.type='button';button.className='button button-light';button.textContent='Agregar combo al carrito';button.onclick=()=>{addToCart(p);button.textContent='Agregado al carrito';button.disabled=true;setTimeout(()=>{button.textContent='Agregar combo al carrito';button.disabled=false},800)};price.className='promo-price';price.textContent=formatPrice(p.precio);content.append(number,name,desc,button);card.append(content,price);comboGrid.append(card);}if(!sorted.length)comboGrid.textContent='No hay combos disponibles por el momento.';}
+for(const link of document.querySelectorAll('a[href="#promociones"]'))link.addEventListener('click',()=>selectCategory('combos',true));
 productGrid.addEventListener("click", (event) => {
 	const button = event.target.closest(".add-button");
 	if (!button || button.classList.contains("is-added")) return;
@@ -290,11 +286,7 @@ document.addEventListener("keydown", (event) => {
 	}
 });
 
-if (contactForm) {
-	initValidation(contactForm, () => {
-		contactMessage.textContent = "Datos validados. Esta demostración no envía solicitudes.";
-	});
-}
+if(contactForm){contactForm.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(contactForm),comment=String(data.get('comentario')||'').trim();if(comment.length<5){contactMessage.textContent='Escribe al menos cinco caracteres.';return;}const body=['Nombre: '+(data.get('nombre')||'Anónimo'),'Correo: '+(data.get('email')||'No indicado'),'','Comentario:',comment].join('\n');location.href='mailto:hola@brasaurbana.ec?subject='+encodeURIComponent('Sugerencia para Brasa Urbana')+'&body='+encodeURIComponent(body);contactMessage.textContent='Envía el mensaje desde tu aplicación de correo. Aún no se ha enviado desde esta página.';});}
 
 loadProducts();
 renderCart();

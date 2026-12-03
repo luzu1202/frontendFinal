@@ -339,3 +339,14 @@ h2 { margin-bottom: 0; font-size: clamp(2.6rem, 5vw, 4.8rem) !important; }
   }
 }
 .main-nav [hidden]{display:none!important}.main-nav #nav-logout{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;padding:.4rem .65rem;cursor:pointer}
+
+#menu #promociones{margin-top:1.5rem;padding:clamp(1.5rem,4vw,4rem); }#menu #promociones > .container{width:100%;max-width:none}#menu #promociones[hidden],#product-grid[hidden]{display:none!important}
+
+/* Combo price and action must never overlap. */
+#promociones .promo-card{display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0;height:auto}#promociones .promo-card>div{min-width:0}#promociones .promo-price{position:static;align-self:flex-end;line-height:1.1;opacity:1;white-space:nowrap;font-size:clamp(1.6rem,4vw,2.125rem)}#promociones .promo-card .button{max-width:100%;white-space:normal}#promociones .promo-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}@media(max-width:900px){#menu #promociones{padding:20px}#promociones .promo-grid{grid-template-columns:minmax(0,1fr)}#promociones .promo-card{padding:20px;min-height:0}#promociones .promo-card .button{width:100%}#promociones .promo-price{align-self:flex-start}#menu #promociones h2{font-size:clamp(1.8rem,8vw,3rem)!important;overflow-wrap:anywhere}}
+
+.contact-grid .gallery{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;order:2}.contact-grid .gallery img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:var(--white);display:block}.contact-form textarea{width:100%;box-sizing:border-box;min-height:120px;resize:vertical;font:inherit;padding:12px;border:1px solid #d6d2ce;background:var(--white)}.contact-form>p{margin-bottom:16px}@media(max-width:600px){.contact-grid .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contact-grid .gallery img:first-child{grid-column:1/-1;aspect-ratio:4/3}}
+
+.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:clamp(28px,6vw,90px);row-gap:40px}.contact-grid>.contact-info{order:0;min-width:0}.contact-grid>.contact-form{order:1;min-width:0;margin:0;padding-top:0;border-top:0}.contact-grid>.gallery{order:2}@media(max-width:700px){.contact-grid{grid-template-columns:minmax(0,1fr);gap:28px}.contact-grid>.contact-form{margin:0}}
+
+@media(min-width:701px){.contact-grid>.contact-form{order:0}.contact-grid>.contact-info{order:1}}

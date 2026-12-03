@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caja | Brasa Urbana</title><link rel="stylesheet" href="assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main-content">Saltar al contenido</a><main id="main-content" tabindex="-1" class="pos-shell">
+<header><nav aria-label="Sesion"><a href="index.html">Brasa Urbana</a><span id="cashier-name"></span><button type="button" id="logout">Cerrar sesion</button></nav></header>
+<h1>Punto de venta</h1><p>Ventas locales, pedidos y control de caja.</p><p id="status" role="status"></p>
+<section id="cashier-panel" hidden>
+<div id="shift-summary" class="pos-summary" aria-live="polite"></div>
+<nav class="admin-tabs pos-tabs" aria-label="Operaciones de caja"><button type="button" data-mode="nueva">Nueva venta</button><button type="button" data-mode="pedido">Pedidos y cobros</button><button type="button" data-mode="turno_caja">Mi turno y arqueo</button></nav>
+<div id="records" class="admin-pane"></div></section>
+</main><footer class="portal-footer">Brasa Urbana | Punto de venta</footer><script type="module" src="controllers/caja.js"></script></body></html>

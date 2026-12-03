@@ -92,16 +92,12 @@
         </div>
         <p id="menu-status" class="sr-only" role="status" aria-live="polite"></p>
         <div id="product-grid" class="product-grid"></div>
-      </div>
-    </section>
-
-    <section id="promociones" class="promos-section section-pad">
+<section id="promociones" class="promos-section section-pad" hidden>
       <div class="container">
         <div class="section-heading light reveal"><div><p class="eyebrow"><span></span> Para compartir</p><h2>Combos que llegan<br><em>con actitud.</em></h2></div><p class="section-description">Más sabor, más amigos, más razones para pedir.</p></div>
-        <div class="promo-grid">
-          <article class="promo-card promo-main reveal"><div><p class="promo-number">01</p><h3>Plan de panas</h3><p>2 La Urbana + 2 Papas Bravas + Alitas 8 piezas.</p><button type="button" class="button button-light go-to-combos" data-sku="CMB-002" disabled>Agregar combo al carrito</button></div><span class="promo-price">$24.90</span></article>
-          <article class="promo-card promo-secondary reveal reveal-delay"><div><p class="promo-number">02</p><h3>Combo Cl&aacute;sico</h3><p>La Urbana + Papas Bravas + Gaseosa.</p><button type="button" class="button button-light go-to-combos" data-sku="CMB-001" disabled>Agregar combo al carrito</button></div><span class="promo-price">$10.90</span></article>
-        </div>
+        <div class="promo-grid"></div>
+      </div>
+    </section>
       </div>
     </section>
 
@@ -114,8 +110,8 @@
 
     <section id="contacto" class="contact-section section-pad">
       <div class="container contact-grid">
-        <div class="contact-info reveal"><p class="eyebrow"><span></span> Ven a visitarnos</p><h2>Nos vemos<br><em>en la mesa.</em></h2><div class="contact-details"><div><span class="detail-icon" aria-hidden="true">&#9673;</span><p><strong>Encuéntranos</strong>Av. 6 de Diciembre y Whymper<br>Quito, Ecuador</p></div><div><span class="detail-icon" aria-hidden="true">&#9716;</span><p><strong>Horarios</strong>Lunes a domingo<br>12:00 - 22:30</p></div><div><span class="detail-icon" aria-hidden="true">&#9742;</span><p><strong>Contáctanos</strong><a href="tel:+593998765432">+593 99 876 5432</a><br><a href="mailto:hola@brasaurbana.ec">hola@brasaurbana.ec</a></p></div></div><form id="contact-form" class="contact-form" novalidate><h3>Solicita tu pedido</h3><div class="form-field"><label for="nombre">Nombre completo</label><input type="text" id="nombre" name="nombre" autocomplete="name" aria-describedby="error-nombre" required><span class="error-msg" id="error-nombre" aria-live="assertive"></span></div><div class="form-field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" aria-describedby="error-email" required><span class="error-msg" id="error-email" aria-live="assertive"></span></div><div class="form-field"><label for="telefono">Teléfono</label><input type="tel" id="telefono" name="telefono" autocomplete="tel" aria-describedby="error-telefono" required><span class="error-msg" id="error-telefono" aria-live="assertive"></span></div><div class="form-field"><label for="direccion">Dirección de entrega</label><input type="text" id="direccion" name="direccion" autocomplete="street-address" aria-describedby="error-direccion" required><span class="error-msg" id="error-direccion" aria-live="assertive"></span></div><button class="button button-primary full-button" type="submit">Enviar solicitud</button><p id="contact-message" class="contact-message" role="status" aria-live="polite"></p></form></div>
-        <div class="gallery reveal reveal-delay"><img class="gallery-large" src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=900&q=85" alt="Tacos dorados con vegetales frescos y salsa" width="900" height="900"><img src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=600&q=85" alt="Pizza individual recién horneada con queso fundido" width="600" height="600"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=85" alt="Dona glaseada de chocolate sobre una mesa de madera" width="600" height="600"></div>
+        <div class="contact-info reveal"><p class="eyebrow"><span></span> Ven a visitarnos</p><h2>Nos vemos<br><em>en la mesa.</em></h2><div class="contact-details"><div><span class="detail-icon" aria-hidden="true">&#9673;</span><p><strong>Encuéntranos</strong>Av. 6 de Diciembre y Whymper<br>Quito, Ecuador</p></div><div><span class="detail-icon" aria-hidden="true">&#9716;</span><p><strong>Horarios</strong>Lunes a domingo<br>12:00 - 22:30</p></div><div><span class="detail-icon" aria-hidden="true">&#9742;</span><p><strong>Contáctanos</strong><a href="tel:+593998765432">+593 99 876 5432</a><br><a href="mailto:hola@brasaurbana.ec">hola@brasaurbana.ec</a></p></div></div></div><form id="contact-form" class="contact-form"><h3>Sugerencias y comentarios</h3><p>Cuéntanos cómo podemos mejorar tu experiencia.</p><div class="form-field"><label for="nombre">Nombre (opcional)</label><input id="nombre" name="nombre" autocomplete="name" maxlength="80"></div><div class="form-field"><label for="email">Correo electrónico (opcional)</label><input type="email" id="email" name="email" autocomplete="email" maxlength="120"></div><div class="form-field"><label for="comentario">Tu sugerencia o comentario</label><textarea id="comentario" name="comentario" rows="5" required minlength="5" maxlength="1000" placeholder="Escribe tu comentario aquí..."></textarea></div><button class="button button-primary full-button" type="submit">Enviar por correo</button><p id="contact-message" class="contact-message" role="status" aria-live="polite">Se abrirá tu aplicación de correo para enviar el mensaje.</p></form>
+        <div class="gallery reveal reveal-delay"><img src="assets/img/productos/la-urbana.jpg" alt="Hamburguesa La Urbana" width="900" height="900"><img src="assets/img/productos/alitas-8-piezas.jpg" alt="Alitas de pollo" width="600" height="600"><img src="assets/img/productos/milkshake-vainilla.jpg" alt="Milkshake de vainilla" width="600" height="600"></div>
       </div>
     </section>
   </main>

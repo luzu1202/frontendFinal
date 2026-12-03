@@ -1,0 +1,41 @@
+import {api} from '../models/api.js';
+const base='/admin/compras';
+const e=(tag,t)=>{const n=document.createElement(tag);if(t!==undefined)n.textContent=t;return n;};
+const money=x=>'$'+Number(x).toFixed(2);
+function button(t,fn){const b=e('button',t);b.type='button';b.onclick=async()=>{b.disabled=true;try{await fn()}catch(err){alert(err.message)}finally{b.disabled=false}};return b;}
+function field(t,n){const l=e('label',t);l.append(n);return l;}
+function input(type,value='',step=''){const n=e('input');n.type=type;n.value=value;n.required=true;if(step)n.step=step;return n;}
+function select(rows,key,label){const n=e('select');n.required=true;n.append(new Option('Seleccione',''));for(const x of rows)n.append(new Option(label(x),x[key]));return n;}
+function save(form,handler){const b=e('button','Guardar');b.type='submit';form.append(b);form.onsubmit=async ev=>{ev.preventDefault();b.disabled=true;try{await handler()}catch(err){alert(err.message)}finally{b.disabled=false}};}
+const send=(url,body,method='POST')=>api(base+url,{method,body:JSON.stringify(body)});
+export async function openPurchaseFinance(container,mode){
+ const returning=mode==='devolucion_proveedor';
+ const opt=await api(base+'/finanzas/opciones'),editor=e('div'),list=e('div');
+ container.replaceChildren(e('h3',returning?'Devoluciones a proveedores':mode==='pago_proveedor'?'Pagos a proveedores':'Cuentas por pagar'),editor,list);
+ const label=r=>'Recepcion '+r.recepcion_id+' | '+r.orden_compra.proveedor.razon_social;
+ async function refresh(){await openPurchaseFinance(container,mode);}
+ if(returning){
+  const rows=await api(base+'/devoluciones');
+  for(const row of rows){const card=e('section');card.append(e('h4',row.proveedor.razon_social+' | '+row.estado),e('p',row.motivo+' | '+money(row.total)));if(row.estado==='ENVIADA')card.append(button('Confirmar acreditacion',async()=>{if(confirm('El proveedor confirmo el credito?')){const reception=opt.recepciones.find(r=>String(r.recepcion_id)===String(row.recepcion_id));let body={};if(reception?.cuenta_por_pagar.length){const f=e('form'),numero=input('text'),fecha=input('date',new Date().toISOString().slice(0,10));numero.maxLength=20;f.append(field('Numero de nota de credito',numero),field('Fecha de emision',fecha));save(f,async()=>{await send('/devoluciones/'+row.devolucion_id+'/acreditar',{numero:numero.value,fecha:fecha.value},'PATCH');await refresh()});editor.replaceChildren(e('h4','Acreditar devolucion '+row.devolucion_id),f);editor.scrollIntoView();return;}await send('/devoluciones/'+row.devolucion_id+'/acreditar',body,'PATCH');await refresh()}}));list.append(card);}
+  const recs=opt.recepciones.filter(r=>!r.cuenta_por_pagar.some(d=>d.estado==='ANULADA')&&r.recepcion_detalle.some(d=>d.lote_insumo.some(l=>!l.bloqueado&&Number(l.cantidad_actual)>Number(l.reservado))));
+  const form=e('form'),rec=select(recs,'recepcion_id',label),reason=input('text'),details=e('div');
+  reason.maxLength=200;let lines=[];
+  rec.onchange=()=>{details.replaceChildren();lines=[];const row=recs.find(r=>String(r.recepcion_id)===rec.value);if(!row)return;
+  for(const d of row.recepcion_detalle){const max=d.lote_insumo.filter(l=>!l.bloqueado).reduce((s,l)=>s+Number(l.cantidad_actual)-Number(l.reservado),0);if(max<=0)continue;const qty=input('number','0','.001');qty.min='0';qty.max=String(max);details.append(field(d.insumo.nombre+' (disponible '+max+')',qty));lines.push({d,qty});}};
+  form.append(field('Recepcion',rec),field('Motivo',reason),details);save(form,async()=>{const items=lines.filter(x=>Number(x.qty.value)>0).map(x=>({recepcion_detalle_id:x.d.recepcion_detalle_id,cantidad:x.qty.value}));if(!items.length)throw Error('Ingrese cantidades');if(!confirm('Enviar devolucion y descontar inventario?'))return;await send('/devoluciones',{recepcion_id:rec.value,motivo:reason.value,items});await refresh()});editor.append(form);
+ }else{
+  const rows=await api(base+'/cuentas');
+  if(mode!=='pago_proveedor'){
+   const credits=await api(base+'/creditos'),creditPanel=e('section');creditPanel.append(e('h4','Creditos a favor del proveedor'));
+   for(const credit of credits.filter(x=>Number(x.disponible)>0)){const card=e('div');card.append(e('p',credit.numero+' | '+credit.proveedor.razon_social+' | Disponible '+money(credit.disponible)));
+    const debts=rows.filter(x=>x.proveedor_id===credit.proveedor_id&&Number(x.saldo)>0&&['PENDIENTE','PARCIAL'].includes(x.estado));
+    if(debts.length)card.append(button('Aplicar credito',()=>{const f=e('form'),debt=select(debts,'cxp_id',x=>x.numero_factura+' | '+money(x.saldo)),amt=input('number',String(credit.disponible),'.01'),ref=input('text');amt.min='.01';amt.max=credit.disponible;ref.maxLength=60;f.append(field('Factura pendiente',debt),field('Importe',amt),field('Referencia',ref));save(f,async()=>{await send('/creditos/aplicar',{nota_id:credit.nota_id,cxp_id:debt.value,monto:amt.value,referencia:ref.value});await refresh()});editor.replaceChildren(e('h4','Aplicar '+credit.numero),f);editor.scrollIntoView()}));creditPanel.append(card);
+   }
+   if(!credits.some(x=>Number(x.disponible)>0))creditPanel.append(e('p','Sin creditos disponibles.'));list.append(creditPanel);
+  }
+  for(const row of rows){const card=e('section');card.append(e('h4',row.numero_factura+' | '+row.proveedor.razon_social),e('p','Total '+money(row.monto_total)+' | Saldo '+money(row.saldo)+' | '+row.estado));for(const p of row.pago_proveedor)card.append(e('p',p.metodo_pago.nombre+' - '+money(p.monto)+' - '+(p.referencia||'')));
+   if(Number(row.saldo)>0&&['PENDIENTE','PARCIAL'].includes(row.estado))card.append(button('Registrar pago',()=>{editor.replaceChildren(e('h4','Pago de '+row.numero_factura));const form=e('form'),method=select(opt.metodos,'metodo_id',m=>m.nombre),amt=input('number',row.saldo,'.01'),ref=input('text');amt.min='.01';amt.max=row.saldo;ref.maxLength=60;form.append(field('Metodo',method),field('Monto',amt),field('Referencia',ref));save(form,async()=>{await send('/cuentas/'+row.cxp_id+'/pagos',{metodo_id:Number(method.value),monto:amt.value,referencia:ref.value});await refresh()});editor.append(form);editor.scrollIntoView();}));list.append(card);}
+  if(mode!=='pago_proveedor'){const recs=opt.recepciones.filter(r=>!r.cuenta_por_pagar.length&&r.devolucion_proveedor.every(d=>['ACREDITADA','RECHAZADA'].includes(d.estado)));const rec=select(recs,'recepcion_id',label),number=input('text'),date=input('date',new Date().toISOString().slice(0,10)),form=e('form');number.maxLength=20;const total=input('number','','.01');total.min='.01';total.readOnly=true;const subtotal=input('text'),iva=input('text'),due=input('text');for(const x of [subtotal,iva,due]){x.readOnly=true;x.required=false;}const cents=v=>{const [a,b='']=String(v).split('.');return BigInt(a)*100n+BigInt(b.padEnd(2,'0').slice(0,2));};const fmt=v=>(v/100n).toString()+'.'+(v%100n).toString().padStart(2,'0');const updateDue=()=>{const r=recs.find(x=>String(x.recepcion_id)===rec.value);due.value='';if(r&&date.value){const d=new Date(date.value+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+Number(r.orden_compra.proveedor.dias_credito));due.value=d.toISOString().slice(0,10);}};rec.onchange=()=>{const r=recs.find(x=>String(x.recepcion_id)===rec.value);subtotal.value=iva.value=total.value='';if(r){const net=r.recepcion_detalle.reduce((s,d)=>s+cents(d.importe_base),0n)-r.devolucion_proveedor.filter(d=>d.estado==='ACREDITADA').reduce((s,d)=>s+cents(d.total),0n);const base=cents(r.orden_compra.subtotal),tax=cents(r.orden_compra.iva);if(net>0n){const vat=base>0n?(net*tax*2n+base)/(2n*base):0n;subtotal.value=fmt(net);iva.value=fmt(vat);total.value=fmt(net+vat);}}updateDue();};date.onchange=updateDue;form.append(field('Recepcion sin facturar',rec),field('Numero de factura',number),field('Fecha de emision',date),field('Subtotal ($)',subtotal),field('IVA ($)',iva),field('Total de factura ($)',total),field('Fecha de vencimiento',due));save(form,async()=>{if(!total.value)throw Error('Seleccione una recepcion con importe pendiente');await send('/cuentas',{recepcion_id:rec.value,numero_factura:number.value,fecha_emision:date.value,total_factura:total.value});await refresh()});editor.append(e('h4','Registrar factura'),form);}
+ }
+ if(!list.children.length)list.append(e('p','No hay registros.'));
+}

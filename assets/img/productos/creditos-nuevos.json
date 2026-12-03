@@ -1,0 +1,33 @@
+[
+  {
+    "sku": "BEB-002",
+    "source": "https://commons.wikimedia.org/wiki/File:Bottle_of_Water.jpg",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Jiafei_Slay_Queen\" title=\"User:Jiafei Slay Queen\">Jiafei Slay Queen</a>",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "sku": "BEB-003",
+    "file": "te.jpg",
+    "source": "Imagen proporcionada por el usuario",
+    "license": "No especificada"
+  },
+  {
+    "sku": "POS-003",
+    "file": "pie.jpg",
+    "source": "Imagen proporcionada por el usuario",
+    "license": "No especificada"
+  },
+  {
+    "sku": "BEB-004",
+    "file": "limonada.webp",
+    "source": "Imagen proporcionada por el usuario",
+    "license": "No especificada"
+  },
+  {
+    "sku": "POS-004",
+    "file": "galleta.jpg",
+    "source": "Imagen proporcionada por el usuario",
+    "license": "No especificada"
+  }
+]
